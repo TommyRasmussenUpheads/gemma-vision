@@ -1,0 +1,15 @@
+services:
+  gemma-vision:
+    build: .
+    container_name: gemma-vision
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - default
+      - npm_net
+
+networks:
+  npm_net:
+    external: true
+    name: nginx-proxy-manager_default
